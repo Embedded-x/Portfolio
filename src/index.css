@@ -1,0 +1,413 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Offset anchor targets beneath the sticky navbar */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Visible accessible focus indicator in both themes */
+  :focus-visible {
+    outline: 2px solid #0F766E;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #34D399;
+  }
+}
+
+/* Hide native cursor only on desktop fine pointers when custom cursor is active, never on inputs */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role='button'] {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select,
+  html.has-custom-cursor [contenteditable='true'] {
+    cursor: text !important;
+  }
+}
+
+/* Subtle CSS grain overlay (~3% opacity in dark mode, ~1.8% in light mode) */
+.bg-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.dark .bg-grain::before {
+  opacity: 0.03;
+}
+
+/* Soft gradient section boundary fade instead of hard 1px border */
+.section-fade-divider {
+  position: relative;
+}
+
+.section-fade-divider::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(20, 24, 31, 0.11) 20%,
+    rgba(15, 118, 110, 0.25) 50%,
+    rgba(20, 24, 31, 0.11) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.dark .section-fade-divider::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(52, 211, 153, 0.22) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent 100%
+  );
+}
+
+/* Accent gradient utilities */
+.accent-gradient-bg {
+  background-image: linear-gradient(135deg, #0F766E 0%, #059669 100%);
+}
+
+.dark .accent-gradient-bg {
+  background-image: linear-gradient(135deg, #14B8A6 0%, #34D399 100%);
+}
+
+.accent-gradient-text {
+  background-image: linear-gradient(135deg, #0F766E 0%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .accent-gradient-text {
+  background-image: linear-gradient(135deg, #14B8A6 0%, #34D399 100%);
+}
+
+/* Hero accent word shimmer: sweeps once on load and replays on hover */
+@keyframes text-shimmer-sweep {
+  0% {
+    background-position: 120% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
+.hero-shimmer-word {
+  background-image: linear-gradient(
+    110deg,
+    #0F766E 0%,
+    #059669 38%,
+    #6EE7B7 50%,
+    #059669 62%,
+    #0F766E 100%
+  );
+  background-size: 240% 100%;
+  background-position: -80% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer-sweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.45s 1;
+}
+
+.dark .hero-shimmer-word {
+  background-image: linear-gradient(
+    110deg,
+    #14B8A6 0%,
+    #34D399 38%,
+    #D1FAE5 50%,
+    #34D399 62%,
+    #14B8A6 100%
+  );
+  background-size: 240% 100%;
+  background-position: -80% 50%;
+}
+
+.hero-shimmer-word:hover {
+  animation: none;
+  background-position: 120% 50%;
+  transition: background-position 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slow drifting background orbs (60-90s loops) */
+@keyframes orb-drift-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, 28px, 0) scale(1.06);
+  }
+}
+
+@keyframes orb-drift-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-48px, -32px, 0) scale(1.05);
+  }
+}
+
+@keyframes orb-drift-3 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(34px, -38px, 0) scale(1.04);
+  }
+}
+
+.animate-orb-1 {
+  animation: orb-drift-1 68s ease-in-out infinite;
+}
+
+.animate-orb-2 {
+  animation: orb-drift-2 82s ease-in-out infinite;
+}
+
+.animate-orb-3 {
+  animation: orb-drift-3 74s ease-in-out infinite;
+}
+
+/* Dual-direction tech marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Offset float animations for chips around Hero Workspace panel */
+@keyframes float-chip-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes float-chip-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+.animate-float-a {
+  animation: float-chip-a 5.5s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-chip-b 6.6s ease-in-out infinite;
+}
+
+/* Gentle scroll cue line animation */
+@keyframes scroll-cue {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 120%, 0);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Button click ripple */
+@keyframes ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Intro monogram SVG stroke draw */
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.intro-stroke-t {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: intro-draw 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-stroke-g {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: intro-draw 560ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
+}
+
+/* Hero word-by-word masked slide-up */
+@keyframes hero-word-up {
+  0% {
+    transform: translate3d(0, 105%, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.animate-hero-word {
+  opacity: 0;
+  animation: hero-word-up 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ripple {
+  animation: ripple-expand 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle hover lift only on devices that support hover */
+@media (hover: hover) {
+  .hover-tile {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .hover-tile:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: rgba(15, 118, 110, 0.45);
+    box-shadow: 0 12px 28px -14px rgba(15, 118, 110, 0.18);
+  }
+
+  .dark .hover-tile:hover {
+    border-color: rgba(52, 211, 153, 0.38);
+    box-shadow: 0 12px 32px -14px rgba(20, 184, 166, 0.22);
+  }
+}
+
+/* View transition for smooth theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Respect prefers-reduced-motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-shimmer-word {
+    animation: none;
+  }
+
+  .animate-orb-1,
+  .animate-orb-2,
+  .animate-orb-3,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-float-a,
+  .animate-float-b,
+  .animate-hero-word {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-scroll-cue {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .hover-tile:hover {
+    transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

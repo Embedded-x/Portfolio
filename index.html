@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarun Kumar Garg — Full-Stack &amp; AI Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Tarun Kumar Garg, a B.Tech IT student building full-stack web applications and AI-powered tools with React, Node.js, Python, and LLMs."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tarun Kumar Garg — Full-Stack & AI Developer" />
+    <meta
+      property="og:description"
+      content="B.Tech IT student building full-stack web applications and AI-powered tools. Open to software development, full-stack, and AI internships."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Tarun Kumar Garg — Full-Stack & AI Developer" />
+    <meta
+      name="twitter:description"
+      content="B.Tech IT student building full-stack web applications and AI-powered tools. Open to software development, full-stack, and AI internships."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <!-- Google Fonts: Bricolage Grotesque, DM Sans, JetBrains Mono (non-render-blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
+
+    <!-- Default to dark mode unless user explicitly saved light mode -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body
+    class="bg-canvas-light font-sans text-ink-light antialiased selection:bg-accent-light/20 selection:text-ink-light dark:bg-canvas-dark dark:text-ink-dark dark:selection:bg-accent-dark/25 dark:selection:text-ink-dark"
+  >
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
