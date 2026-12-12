@@ -1,11 +1,11 @@
 {
   "username": "Tarun_garg08",
-  "totalSolved": 427,
+  "totalSolved": 428,
   "easySolved": 219,
-  "mediumSolved": 196,
+  "mediumSolved": 197,
   "hardSolved": 12,
   "streak": 33,
-  "totalActiveDays": 181,
+  "totalActiveDays": 182,
   "submissionCalendar": {
     "2026-01-27": 6,
     "2026-01-28": 3,
@@ -187,7 +187,8 @@
     "2026-12-05": 1,
     "2026-12-07": 3,
     "2026-12-08": 2,
-    "2026-12-10": 1
+    "2026-12-10": 1,
+    "2026-12-12": 1
   },
-  "fetchedAt": "2026-12-10T16:33:33.845Z"
+  "fetchedAt": "2026-12-12T16:40:33.383Z"
 }
